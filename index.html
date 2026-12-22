@@ -17,7 +17,7 @@ const TARIFF_AS_OF = "25 November 2026";
 <style>
 :root{color-scheme:dark;--bg:#06140f;--panel:#0b2019;--line:#1f4a3a;--ink:#c9f7dc;--dim:#7fb79b;--hot:#ff7a5c}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:clip}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
 main,footer{max-width:1180px;margin:auto;padding:20px max(16px,3vw)}
 a{color:var(--ink)}
@@ -41,7 +41,7 @@ h1 span{display:inline-block;background:var(--hot);color:#1d0701;padding:0 .2em}
 #rot{color:#f4fff8}#body{color:var(--hot)}
 @media(max-width:620px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
-<h1>Grover Cleveland is <span id="word"></span></h1>
+<h1><div>Grover Cleveland is <span id="word"></span></div></h1>
 <div class="top">
  <div class="art"><div class="stage" role="img" aria-label="Text drawing of a wind turbine on the urn of Grover Cleveland's gravestone, with a cutaway of his coffin underneath">
   <div id="glow"></div><pre id="scene" aria-hidden="true"></pre><pre id="sky" aria-hidden="true"></pre><pre id="rot" aria-hidden="true"></pre><pre id="body" aria-hidden="true"></pre>
@@ -50,7 +50,6 @@ h1 span{display:inline-block;background:var(--hot);color:#1d0701;padding:0 .2em}
 <style>
 #note{margin:0 0 12px;min-height:6em}   /* room for the longest comment, so the slider never moves */
 @media(max-width:900px){#note{min-height:7.5em}}
-@media(max-width:620px){#note{display:grid;align-content:end}}
 dl{margin:0;border-top:1px solid var(--line)}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
 dt{color:var(--dim)}dd{margin:0;text-align:right}
@@ -60,17 +59,32 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 .btns{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
 button{font:inherit;font-size:14px;min-height:44px;padding:4px 12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer}
 button:hover,button[aria-pressed=true]{border-color:var(--hot)}
+/* phones: size the drawing so that it, the comment, the slider and the main readings share one screen */
+@media(max-width:620px){
+main{padding-top:10px}
+h1{font-size:28px;min-height:2em;margin:0 0 6px;display:grid;align-content:center;justify-content:start}
+.top{gap:8px}
+.stage{font-size:min(2.34cqw,max(4.6px,calc((100vh - 292px)/56.1)));font-size:min(2.34cqw,max(4.6px,calc((100svh - 292px)/56.1)))}
+#note{font-size:14px;line-height:1.4;min-height:5.6em;margin:0 0 4px}
+label{font-size:13px;line-height:18px;color:var(--dim)}
+input[type=range]{height:40px}
+dl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+dl div{display:block;padding:4px 0}
+dt{font-size:13px;line-height:18px}dd{text-align:left;font-size:14px}
+dd.big{font-size:30px}
+.a{order:-2}.p{order:-1}
+}
 </style>
   <p id="note" aria-live="polite"></p>
   <label for="rate">Try another tariff rate</label>
   <input type="range" id="rate" min="0" max="100" step="0.1">
   <dl>
-   <div><dt>Average US tariff</dt><dd class="big" id="o-rate"></dd></div>
+   <div class="a"><dt>Average US tariff</dt><dd class="big" id="o-rate"></dd></div>
    <div><dt>Spin speed</dt><dd class="big" id="o-rpm"></dd></div>
    <div><dt>Blade tip speed</dt><dd id="o-tip"></dd></div>
    <div><dt>Air at the blade tips</dt><dd id="o-air"></dd></div>
    <div><dt>Lost to air resistance</dt><dd id="o-lost"></dd></div>
-   <div><dt>Power generated</dt><dd class="big" id="o-watts"></dd></div>
+   <div class="p"><dt>Power generated</dt><dd class="big" id="o-watts"></dd></div>
    <div><dt>Enough to run</dt><dd id="o-runs"></dd></div>
   </dl>
   <div class="btns" id="presets"></div>
