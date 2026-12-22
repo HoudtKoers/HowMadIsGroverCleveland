@@ -31,11 +31,11 @@ h1{font:400 clamp(34px,6vw,60px)/1 VT323,"IBM Plex Mono",monospace;margin:0 0 14
 h1 span{display:inline-block;background:var(--hot);color:#1d0701;padding:0 .2em}
 .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
 .art{container-type:inline-size}
-.stage{position:relative;width:100%;font-size:2.6cqw;line-height:1.1}
+.stage{position:relative;width:38.4em;margin:auto;font-size:2.34cqw;line-height:1.1}
 .stage pre{margin:0;font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;overflow:visible;letter-spacing:0}
 .stage pre+pre{position:absolute;inset:0}
 .s{color:#5f957b}.g{color:#4fae6a}.d{color:#7a5a45}.r{color:#ff6a6a}.w{color:#f2f2ea}.b{color:#7aa7ff}.t{color:#ddd3c2}.h{color:var(--hot)}.k{color:#b8ae9c}
-#glow{position:absolute;left:18.9em;top:12.6em;border-radius:50%;translate:-50% -50%;pointer-events:none}
+#glow{position:absolute;left:18.9em;top:11.55em;border-radius:50%;translate:-50% -50%;pointer-events:none}
 #scene,h1,.top section,footer{position:relative}h1,.top section,footer{z-index:1}
 #sky{color:transparent;background:linear-gradient(#c77dff 0%,#ff7ac8 12%,#4dffa6 30%,#2fd6c0 62%);-webkit-background-clip:text;background-clip:text}
 #rot{color:#f4fff8}#body{color:var(--hot)}
@@ -81,12 +81,12 @@ button:hover,button[aria-pressed=true]{border-color:var(--hot)}
 </style>
 <p class="src">Why him: Cleveland gave his entire 1887 annual message to Congress over to cutting tariffs, which he said <a href="https://www.presidency.ucsb.edu/documents/third-annual-message-first-term">“create a tax upon all our people”</a>.</p>
 <p class="src">Today's rate is the <a href="https://interactives.budgetlab.yale.edu/tools/state-of-tariffs/">Budget Lab at Yale</a>'s average statutory rate, updated <span id="asof"></span>. The 13.9% figure is its estimate if the proposed Section 301 tariffs take effect. Older years are duties collected as a share of all imports (<a href="https://www.statista.com/statistics/1557485/average-tariff-rate-all-imports-us/">Tax Foundation via Statista</a>), so they are not a like-for-like comparison.</p>
-<p class="src">The physics: Cleveland is the generator, and the turbine just shows how fast he is spinning. The link from tariffs to speed is invented, and roughly doubles it every ten points until he gets out at 100%. His effort rises with the cube of the speed. We assume that air resistance on the blades wastes half of it at first. As the blades go supersonic, shock waves heat the air until it breaks apart and turns to plasma. Hot air is thin air, so the drag fades away and nearly all his power gets through.</p>
-<p class="src">Parts are assumed to be indestructible, Cleveland included. Just before 90% the blade tips pass Earth's escape velocity, about 11.2 km/s. The air temperatures, drag losses and what the power could run are rough estimates, and melting rock is taken as about 1.4 gigajoules a tonne. The drawing tops out near 800 rpm because a screen can't show more.</p>
+<p class="src">The physics: Cleveland is the generator, and the turbine just shows how fast he is spinning. The link from tariffs to speed is invented. It climbs fastest at the low end, then settles into doubling about every ten points until he gets out at 100%. His effort rises with the cube of the speed. We assume that air resistance on the blades wastes half of it at first. As the blades go supersonic, shock waves heat the air until it breaks apart and turns to plasma. Hot air is thin air, so the drag fades away and nearly all his power gets through.</p>
+<p class="src">Parts are assumed to be indestructible, Cleveland included. Just before 90% the blade tips pass Earth's escape velocity, about 11.2 km/s. The air temperatures and drag losses are rough estimates. States are matched to their average demand in <a href="https://www.eia.gov/electricity/state/">2024 federal figures</a>, and the smaller examples are ballpark. The lava and TNT comments imagine the same power let loose in the cemetery instead of sent down the wires, with rock taking about 1.4 gigajoules a tonne to melt. The drawing tops out near 800 rpm because a screen can't show more.</p>
 </footer>
 <script>
 {
-const $=i=>document.getElementById(i), W=64, H=46, CX=31, HUB=11, RAD=11, MAX=100;
+const $=i=>document.getElementById(i), W=64, H=51, CX=31, HUB=10, RAD=10, MAX=100;
 
 /* rate threshold, word, comment */
 const MOODS=[
@@ -99,15 +99,15 @@ const MOODS=[
  [17,"spinning","The traditional response. The groundskeeper has noticed."],
  [23,"whirling","He has now delivered the 1887 message to several worms."],
  [30,"gyrating","Tariffs like the ones he complained about in person."],
- [40,"pirouetting","Graceful for a man of his build. The blade tips are nudging the sound barrier."],
+ [40,"pirouetting","Graceful for a man of his build. The blade tips are breaking the sound barrier."],
  [50,"booming","The blades are supersonic. One continuous sonic boom, and no windows left in Princeton."],
  [60,"scorching","The grass above him has caught fire, and the air off the blades could melt aluminium."],
  [70,"glowing","The air is coming apart at the molecules and lighting up the cemetery. The worms have left."],
- [75,"smelting","The ground is melting, about a tonne of rock a second. The hotter the air, the thinner it gets and the easier he spins."],
+ [75,"smelting","The ground is melting, a tonne of rock or more every second. The hotter the air, the thinner it gets and the easier he spins."],
  [80,"vitrifying","The lava is cooling to glass at the edges. You can see him in there, fuming."],
  [85,"ionising","The air round the rotor is plasma. New Jersey has its own aurora."],
  [90,"quaking","Over seven tonnes of TNT every second, under a fireball hotter than the Sun's surface. Seismographs in Japan are now recording deadweight loss."],
- [95,"pounding on the lid","An Olympic pool of lava every two minutes and, beneath it all, three heavy thumps."],
+ [95,"pounding on the lid","A fresh Olympic pool of lava in under two minutes and, beneath it all, three heavy thumps."],
  [100,"campaigning","Out of the grave and running again. With nobody left below to spin, the rotor has stopped."]];
 const RUNS=[[0,"nothing at all"],[.05,"a digital watch"],[1,"a night light"],[15,"a phone charger"],[60,"a laptop"],[150,"a desktop computer"],[500,"a washing machine"],[1000,"a microwave"],[2000,"a hair dryer"],[3000,"an electric kettle"],[7000,"an electric car charger"],
  [20000,"a street of houses"],[2e5,"a supermarket"],[1e6,"a small town"],[2e7,"a small city"],[1e8,"a steelworks"],[4.5e8,"Pittsburgh"],[1.21e9,"a time-travelling car"],[3.5e9,"all of Connecticut"],[6e9,"New York City"],[9e9,"all of New Jersey"],[1.8e10,"all of New York State"],[3.3e10,"all of California"],[6e10,"all of Texas"],[2e11,"the entire eastern seaboard"]];
@@ -128,10 +128,10 @@ const lost=r=>{const a=airAt(tipOf(r));return DRAG*288/(a.T*a.n)};
 const watts=r=>effort(r)*(1-lost(r));
 /* rough post-shock temperature (K) and particles per original molecule, by tip speed in m/s */
 const AIR=[[0,288,1],[340,346,1],[700,530,1],[1000,790,1],[1400,1270,1],[2000,2100,1],[2900,3300,1.1],[4100,4800,1.2],[5700,6300,1.3],[8100,8000,1.9],[11500,11500,2.1],[16300,16000,3.2],[21500,20000,4],[23500,21500,4.2]];
-const airAt=v=>{let i=1;while(i<AIR.length-1&&AIR[i][0]<v)i++;const[a,b]=[AIR[i-1],AIR[i]],f=Math.min(1,(v-a[0])/(b[0]-a[0]));return{T:a[1]+f*(b[1]-a[1]),n:a[2]+f*(b[2]-a[2])}};
+const airAt=v=>{let i=1;while(i<AIR.length-1&&AIR[i][0]<v)i++;const[a,b]=[AIR[i-1],AIR[i]],f=Math.min(1,(v*v-a[0]**2)/(b[0]**2-a[0]**2))   /* heating goes with speed squared */;return{T:a[1]+f*(b[1]-a[1]),n:a[2]+f*(b[2]-a[2])}};
 const fmtC=c=>c<1000?Math.round(c)+" °C":(c>=5000?Math.round(c/1e3)*1e3:Math.round(c/100)*100).toLocaleString("en-US")+" °C";
 const fmtN=n=>Math.round(n).toLocaleString("en-US")+" rpm";
-const fmtT=v=>v<343?Math.round(v)+" m/s":v<1000?`${Math.round(v)} m/s, Mach ${(v/343).toFixed(1)}`:`${(v/1000).toFixed(1)} km/s, Mach ${Math.round(v/343)}`;
+const fmtT=v=>v<340?Math.round(v)+" m/s":v<1000?`${Math.round(v)} m/s, Mach ${(v/340).toFixed(1)}`:`${(v/1000).toFixed(1)} km/s, Mach ${Math.round(v/340)}`;
 const fmtW=w=>{if(w>0&&w<.1)return"under 0.1 W";const[d,u]=w>=1e9?[1e9,"GW"]:w>=1e6?[1e6,"MW"]:w>=1e3?[1e3,"kW"]:[1,"W"],v=w/d;return(v>=100||v===0?Math.round(v):v.toFixed(1))+" "+u};
 const fmtR=r=>(+r.toFixed(1))+"%";
 
@@ -165,7 +165,7 @@ const stone=[
 ".-'---------------------'-.",
 "|                         |",
 "|_________________________|"];
-const S0=17;
+const S0=22;   /* top of the urn: clear of the lowest blade tip (HUB+RAD) */
 stone.forEach((s,i)=>mid(S0+i,s,i>12&&i<18?"t":"k"));
 /* re-tint lettering */
 [13,14,16].forEach(i=>{for(let x=0;x<W;x++)if(/[A-Z0-9-]/.test(cell[S0+i][x][0]))cell[S0+i][x][1]="w"});
@@ -198,18 +198,18 @@ const GRAVES=[0,1,2,3,4,5].map(n=>{
 
 /* ---- the 100% scene: smaller monument, Grover standing beside it ---- */
 cell=blank();
-const CX2=15,HUB2=13,TOP2=22;
-[[1,3],[3,24],[7,36],[2,38],[15,34],[19,33],[23,2],[26,32],[14,40],[33,1]].forEach(([y,x],i)=>put(y,x,i%3?".":"+","s"));
+const CX2=15,HUB2=18,TOP2=27;
+[[1,3],[3,24],[7,36],[2,38],[15,34],[19,33],[23,2],[26,32],[4,52],[33,1]].forEach(([y,x],i)=>put(y,x,i%3?".":"+","s"));
 [".-'''-.","|||||||","[=====]","\\   /",")_(",".-'___'-.",
 "._____________________.","[_____________________]",
 "| |.-------------.| |","| ||   GROVER    || |","| ||  CLEVELAND  || |","| ||             || |","| || 1837 - 1908 || |","| |'-------------'| |",
 ".-'-----------------'-.","|                     |","|_____________________|"]
  .forEach((t,i)=>put(TOP2+i,CX2-(t.length>>1),t,"k"));
-[31,32,34].forEach(y=>{for(let x=7;x<24;x++)if(/[A-Z0-9-]/.test(cell[y][x][0]))cell[y][x][1]="w"});
+[36,37,39].forEach(y=>{for(let x=7;x<24;x++)if(/[A-Z0-9-]/.test(cell[y][x][0]))cell[y][x][1]="w"});
 /* campaign sign */
 [".------------------------.","|                        |","|     Cleveland '28      |","|                        |","|  Free Trade, Free Men  |","|                        |","|                        |","'------------------------'"]
- .forEach((t,i)=>{put(4+i,37,t,"r");if(i>0&&i<7)put(4+i,38,t.slice(1,-1),"w")});
-for(let y=12;y<32;y++)put(y,59,"||","d");
+ .forEach((t,i)=>{put(9+i,37,t,"r");if(i>0&&i<7)put(9+i,38,t.slice(1,-1),"w")});
+for(let y=17;y<37;y++)put(y,59,"||","d");
 /* the candidate */
 const MAN=[
 "         .-''''''-.",
